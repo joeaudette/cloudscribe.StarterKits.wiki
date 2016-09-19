@@ -27,6 +27,7 @@ you would register this in Startup like this:
 
 in this case since you are not using cloudscribe Core, you can just inject your DefaultTenantIdResolver and tag all your data with the id "default". You can use this approach to go ahead and build your feature without using cloudscribe Core, then later if you want to integrate it with cloudscribe Core, create another integration class library in your project so that your main project still doesn't need a direct reference to cloudscribe Core, it only needs a reference to your integration project and your integration project needs a reference to cloudscribe.Core.Models.
 
+    using cloudscribe.Core.Models;
     namespace yourproject.cloudscribe.Integration
     public class CloudscribeTenantIdResolver : ITenantIdResolver
     {
