@@ -48,3 +48,7 @@ then in startup you would simply change the registration like this:
     services.AddScoped<ITenantIdResolver, CloudscribeTenantIdResolver>();
 
 SiteSettings will be injected into your CloudscribeTenantIdResolver allowing you to return the tenantid as a string that you can tag your data with and use to retrieve the tenant specific data. The field in your data should be indexed but it does not need to be a foreign key, this is loosley coupled data.
+
+## Need Content?
+
+[cloudscribe SimpleContent](https://github.com/joeaudette/cloudscribe.SimpleContent) is a simple yet flexible content and blog engine that can be used with or without cloudscribe Core. This repository includes starter kit samples with various combinations of cloudscribe components, so you can pick from either a bare bones foundation or a ready to go website with editable content.
