@@ -2,7 +2,7 @@ cloudscribe is not an application framework, there are no base classes that you 
 
 [cloudscribe Core](https://github.com/joeaudette/cloudscribe) is the foundational set of components that provides multi tenant management of sites, users, and roles. To build your own features on cloudscribe core, you just add your own code to one of the starter kit projects, with your own controllers, views and other code that you write to build your own features. 
 
-To take advantage of the multi-tenant capabilities provided by cloudscribe Core, you just need to tag your data with a tenant identifier so that you can retrieve data for the current tenant. You can name the field or property whatever you like since it is your code, but it should be at least 36 characters in length since cloudscribe Core uses 36 character guids as the tenant id. To get the current tenant id, you could add a reference to cloudscribe.Core.Models, and in your controllers add a constructor dependency on SiteSettings currentSite, so that it will get injected into your controller. Then you can access currentSite.Id to get the identifier that you should use when saving your tenant specific data.
+To take advantage of the multi-tenant capabilities provided by cloudscribe Core, you just need to tag your data with a tenant identifier so that you can retrieve data for the current tenant. You can name the field or property whatever you like since it is your code, but it should be at least 36 characters in length since cloudscribe Core uses 36 character guids as the tenant id. To get the current tenant id, you could add a reference to cloudscribe.Core.Models, and in your controllers add a constructor dependency on SiteContext currentSite, so that it will get injected into your controller. Then you can access currentSite.Id to get the identifier that you should use when saving your tenant specific data.
 
 To be even more loosely coupled you could define an interface in your own project, for example:
 
@@ -31,12 +31,12 @@ in this case since you are not using cloudscribe Core, you can just inject your 
     namespace yourproject.cloudscribe.Integration
     public class CloudscribeTenantIdResolver : ITenantIdResolver
     {
-        public CloudscribeTenantIdResolver(SiteSettings currentSite)
+        public CloudscribeTenantIdResolver(SiteContext currentSite)
         {
             this.currentSite = currentSite;
         }
 
-        private SiteSettings currentSite;
+        private SiteContext currentSite;
         public string GetTenantId()
         {
             return currentSite.Id.ToString();
